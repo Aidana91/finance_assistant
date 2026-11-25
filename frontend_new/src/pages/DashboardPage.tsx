@@ -51,17 +51,17 @@ export default function DashboardPage() {
           <>
             <motion.article className="metric-card balance-card" variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0 } }}>
               <div className="metric-label"><span>{t("Текущий баланс")}</span><Wallet size={18} /></div>
-              <strong>{current?.balance.toLocaleString(language === "kk" ? "kk-KZ" : language === "en" ? "en-US" : "ru-RU") ?? 0} ₸</strong>
+              <strong>{current?.balance.toLocaleString(language === "kk" ? "kk-KZ" : language === "ky" ? "ky-KG" : language === "en" ? "en-US" : "ru-RU") ?? 0} ₸</strong>
               {change(current?.expense_change ?? 0)}
             </motion.article>
             <motion.article className="metric-card" variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0 } }}>
               <div className="metric-label"><span>{t("Доход за месяц")}</span><TrendingUp size={18} /></div>
-              <strong className="positive">{current?.income.toLocaleString("ru-RU") ?? 0} ₸</strong>
+              <strong className="positive">{current?.income.toLocaleString(language === "kk" ? "kk-KZ" : language === "ky" ? "ky-KG" : language === "en" ? "en-US" : "ru-RU") ?? 0} ₸</strong>
               {change(current?.income_change ?? 0)}
             </motion.article>
             <motion.article className="metric-card" variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0 } }}>
               <div className="metric-label"><span>{t("Расход за месяц")}</span><TrendingUp size={18} /></div>
-              <strong className="negative">{current?.expenses.toLocaleString("ru-RU") ?? 0} ₸</strong>
+              <strong className="negative">{current?.expenses.toLocaleString(language === "kk" ? "kk-KZ" : language === "ky" ? "ky-KG" : language === "en" ? "en-US" : "ru-RU") ?? 0} ₸</strong>
               {change(current?.expense_change ?? 0)}
             </motion.article>
           </>
@@ -76,7 +76,7 @@ export default function DashboardPage() {
               <motion.div className="transaction-row" key={item.id} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: index * 0.04 }}>
                 <div className="category-icon">{item.category.slice(0, 1).toUpperCase()}</div>
                 <div><strong>{item.category}</strong><span>{item.date}{item.comment ? ` · ${item.comment}` : ""}</span></div>
-                <b className={item.type === "income" ? "positive" : "negative"}>{item.type === "income" ? "+" : "-"}{item.amount.toLocaleString("ru-RU")} ₸</b>
+                <b className={item.type === "income" ? "positive" : "negative"}>{item.type === "income" ? "+" : "-"}{item.amount.toLocaleString(language === "kk" ? "kk-KZ" : language === "ky" ? "ky-KG" : language === "en" ? "en-US" : "ru-RU")} ₸</b>
               </motion.div>
             ))}</div> : <div className="empty-state"><span>{t("Операций пока нет")}</span><Link to="/transactions">{t("Добавить первую")}</Link></div>}
           </motion.article>

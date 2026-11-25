@@ -37,7 +37,7 @@ export default function AppLayout() {
   }, [notice, setNotice]);
 
   useEffect(() => {
-    api.get<{ language: "ru" | "en" | "kk"; theme: string }>("/settings")
+    api.get<{ language: "ru" | "en" | "kk" | "ky"; theme: string }>("/settings")
       .then(({ data }) => {
         setLanguage(data.language);
         document.documentElement.dataset.theme = data.theme;

@@ -22,7 +22,7 @@ export interface Settings {
   id: number;
   theme: "light" | "dark";
   currency: string;
-  language: "ru" | "en" | "kk";
+  language: "ru" | "en" | "kk" | "ky";
   llm_model: string;
 }
 

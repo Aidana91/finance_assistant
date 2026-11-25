@@ -40,7 +40,7 @@ class GoalUpdate(BaseModel):
 class SettingsUpdate(BaseModel):
     theme: str = Field(pattern="^(light|dark)$")
     currency: str = Field(min_length=3, max_length=8)
-    language: str = Field(pattern="^(ru|en|kk)$")
+    language: str = Field(pattern="^(ru|en|kk|ky)$")
     llm_model: str = Field(min_length=1, max_length=100)
 
 

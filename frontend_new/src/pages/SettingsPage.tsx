@@ -49,7 +49,7 @@ export default function SettingsPage() {
           const language = event.target.value as Settings["language"];
           setSettings({ ...settings, language });
           useAppStore.getState().setLanguage(language);
-        }}><option value="ru">Русский</option><option value="en">English</option><option value="kk">Қазақша</option></select></label>
+        }}><option value="ru">Русский</option><option value="kk">Қазақша</option><option value="ky">Кыргызча</option><option value="en">English</option></select></label>
         <label>{t("Ollama model")}<input value={settings.llm_model} onChange={(event) => setSettings({ ...settings, llm_model: event.target.value })} required maxLength={100} /></label>
         <button className="primary-button" type="submit">{t("Save settings")}</button>
       </form>

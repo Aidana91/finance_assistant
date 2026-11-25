@@ -95,7 +95,7 @@ export default function TransactionsPage() {
       return;
     }
     const recognition = new speechWindow.webkitSpeechRecognition();
-    recognition.lang = language === "kk" ? "kk-KZ" : language === "en" ? "en-US" : "ru-RU";
+    recognition.lang = language === "kk" ? "kk-KZ" : language === "ky" ? "ky-KG" : language === "en" ? "en-US" : "ru-RU";
     recognition.continuous = false;
     recognition.interimResults = false;
     recognition.onresult = (event) => {
